@@ -54,7 +54,7 @@ ollama pull llama3.2:3b
 
 Keep Ollama running and open **http://127.0.0.1:8501**. Try “Find airports within 50 km of Sacramento.” Setup creates project credentials, a database on loopback port 55433 and a Python environment. The [Windows README](https://github.com/mandarc64/geospatial-ai-agent/blob/main/docs/windows-setup.md) contains non-default installation paths, logs and platform troubleshooting; those details do not need to interrupt the tutorial.
 
-For the Docker database path, use the [Docker quick start](https://github.com/mandarc64/geospatial-ai-agent#docker-database-installation). This path puts PostgreSQL/PostGIS in a container while Python and Ollama run on the host. It is not an all-in-one container deployment. The [clean-runner installation workflow](https://github.com/mandarc64/geospatial-ai-agent/actions/workflows/docker.yml) exercises the documented Compose file, ingestion, integration tests, interface and local-model requests. Its recorded result is linked in the verification section below.
+For the Docker database path, use the [Docker quick start](https://github.com/mandarc64/geospatial-ai-agent#docker-database-installation). This path puts PostgreSQL/PostGIS in a container while Python and Ollama run on the host. It is not an all-in-one container deployment. The [clean-runner installation workflow](https://github.com/mandarc64/geospatial-ai-agent/actions/workflows/docker.yml) exercises the documented Compose file, ingestion, integration tests, interface and local-model requests. This installation path passed a clean Linux-runner test on December 10, 2026; the verification section links the exact run and evidence.
 
 The native and container configurations use different ports and credentials. Follow one path in a terminal at a time; keep the setup details in the repository rather than combining both environments in the article's command sequence.
 
@@ -181,7 +181,7 @@ On the recorded Windows machine—an Intel Core i7-14700K with 31.7 GiB RAM—th
 
 The reader role was denied an UPDATE even after its read-only transaction default was disabled. That distinguishes privilege enforcement from a configurable transaction default. The [native validation JSON](https://github.com/mandarc64/geospatial-ai-agent/blob/main/evidence/validation.json), [query plan](https://github.com/mandarc64/geospatial-ai-agent/blob/main/evidence/radius_query_plan.json), CSV, model digest and frozen input preserve the evidence.
 
-The [installation workflow](https://github.com/mandarc64/geospatial-ai-agent/actions/workflows/docker.yml) keeps Docker validation separate from the recorded native timings. Each run preserves its test report and spatial-validation evidence as downloadable artifacts.
+The Docker database installation was verified on a clean Linux runner on **December 10, 2026**, using PostgreSQL 17.12 and PostGIS 3.7.0. The [completed run](https://github.com/mandarc64/geospatial-ai-agent/actions/runs/48637706747) passed all **70 tests**, the Streamlit checks and **15/15 live acceptance cases**. The repository preserves the [Docker validation JSON](https://github.com/mandarc64/geospatial-ai-agent/blob/main/docs/docker-validation/docker-validation.json) and [test report](https://github.com/mandarc64/geospatial-ai-agent/blob/main/docs/docker-validation/docker-pytest.xml) separately from the native measurements above.
 
 ## Conclusion
 

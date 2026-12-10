@@ -38,7 +38,7 @@ python -m streamlit run app.py
 
 Keep Ollama running. On Windows PowerShell, use `$env:ADMIN_DSN="..."` and the equivalent variables instead of export. The native cluster uses port 55433; the container uses 5433. Container init SQL runs only on a new volume. `docker compose down` stops the test environment and keeps its data volume. Do not remove an existing data volume as an installation shortcut.
 
-The [Docker workflow](.github/workflows/docker.yml) starts the documented Compose file on a clean Linux runner, imports the frozen data, runs unit and PostGIS integration tests, checks Streamlit, and exercises the local model. Its uploaded evidence records what ran; a green run is the acceptance signal.
+The [Docker workflow](.github/workflows/docker.yml) starts the documented Compose file on a clean Linux runner, imports the frozen data, runs unit and PostGIS integration tests, checks Streamlit, and exercises the local model. The [December 10, 2026 run](https://github.com/mandarc64/geospatial-ai-agent/actions/runs/48637706747) succeeded with 70 tests and 15/15 live acceptance cases. [Recorded Docker evidence](docs/docker-validation) is kept separately from native measurements.
 
 ## Try these searches
 
