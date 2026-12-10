@@ -1,0 +1,6 @@
+......................................................................   [100%]
+70 passed in 0.94s
+2026-12-09 16:21:33.851 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+initial radios Natural language
+direct mode Direct spatial search inputs [('City or latitude,longitude', 'Sacramento')]
+Direct explicit coordinates: 47 airports PASS

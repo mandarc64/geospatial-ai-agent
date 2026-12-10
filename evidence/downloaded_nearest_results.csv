@@ -1,0 +1,6 @@
+ident,name,airport_type,latitude,longitude,distance_km
+KSFO,San Francisco International Airport,large_airport,37.619806,-122.374821,17.657254518760002
+KOAK,Oakland San Francisco Bay Airport,large_airport,37.720085,-122.221184,18.49844070829
+CA35,San Rafael Airport,small_airport,38.01689910888672,-122.52100372314453,28.30820888907
+KHWD,Hayward Executive Airport,small_airport,37.659198761,-122.122001648,29.197021185289998
+KHAF,Half Moon Bay Airport,small_airport,37.513401031499995,-122.500999451,29.90381144677

@@ -1,0 +1,75 @@
+name: Docker installation
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "README.md"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker-installation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      ADMIN_DSN: postgresql://geo_admin:local_admin_change_me@127.0.0.1:5433/geoai
+      READ_DSN: postgresql://geo_reader:local_reader_change_me@127.0.0.1:5433/geoai
+      OLLAMA_HOST: http://127.0.0.1:11434
+      OLLAMA_MODEL: llama3.2:3b
+      RUN_DB_TESTS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Start PostgreSQL and PostGIS with the documented Compose file
+        run: |
+          docker compose version
+          docker compose -p geoai-ci up -d --wait --wait-timeout 120
+          docker compose -p geoai-ci exec -T db psql -U geo_admin -d geoai -c 'SELECT PostGIS_Full_Version();'
+      - name: Ingest frozen airport snapshot
+        run: python ingest.py
+      - name: Run unit and real PostGIS integration tests
+        run: python -m pytest -q --junitxml=evidence/docker-pytest.xml
+      - name: Check the Streamlit direct-search interface
+        run: python tests/check_ui.py
+      - name: Check the HTTP application startup
+        run: |
+          python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --server.headless true --browser.gatherUsageStats false > /tmp/geoai-streamlit.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8501/_stcore/health; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/geoai-streamlit.log
+          exit 1
+      - name: Install and start Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh -o /tmp/install-ollama.sh
+          sh /tmp/install-ollama.sh
+          if ! curl --fail --silent http://127.0.0.1:11434/api/version; then
+            ollama serve > /tmp/geoai-ollama.log 2>&1 &
+          fi
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:11434/api/version; then break; fi
+            sleep 1
+          done
+          ollama pull llama3.2:3b
+      - name: Run independent geodesics, privileges and 15 live acceptance cases
+        run: python tests/validate_system.py
+      - name: Preserve container and application evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-installation-evidence
+          path: evidence/
+      - name: Show container logs and stop this test environment
+        if: always()
+        run: |
+          docker compose -p geoai-ci logs
+          docker compose -p geoai-ci down

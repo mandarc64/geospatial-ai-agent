@@ -1,0 +1,8 @@
+ollama==0.6.5
+psycopg[binary]==3.3.10
+python-dotenv==1.2.4
+streamlit==1.68.0
+folium==1.0.0
+streamlit-folium==0.28.1
+pytest==9.2.0
+geographiclib==2.1
